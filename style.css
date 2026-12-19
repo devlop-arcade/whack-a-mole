@@ -3,7 +3,7 @@
   margin: 0 auto;
   user-select: none;
 }
-.whack button {
+.whack button:not(.arc-cta) {
   cursor: pointer;
   font: inherit;
   color: inherit;
@@ -21,19 +21,20 @@
   font-weight: 800;
 }
 .whack b {
-  color: #6640d4;
+  color: var(--aqua);
 }
 .whack .meadow {
   aspect-ratio: 1;
   position: relative;
-  background: #96dc52
-    repeating-linear-gradient(90deg, transparent 0 12.5%, #ffffff14 12.5% 25%);
+  background: #2a343d
+    repeating-linear-gradient(90deg, transparent 0 12.5%, #090c111e 12.5% 25%);
   overflow: hidden;
-  border-radius: 24px;
-  border: 3px solid #282139;
+  border-radius: 10px;
+  border: 3px solid var(--rim);
   box-shadow:
-    0 4px #282139,
-    inset 0 -12px #64bd44;
+    0 4px #090a0d,
+    inset 0 2px #ffbd63,
+    inset 0 -12px #141921;
 }
 .whack .holes,
 .whack .curtain {
@@ -53,11 +54,11 @@
   position: absolute;
   inset: 55% 6% 14%;
   border-radius: 50%;
-  background: #402038;
+  background: #0c1018;
   box-shadow:
-    inset 0 6px #24132b,
-    0 -5px #69b343,
-    0 5px #c8eb62;
+    inset 0 6px #070a0f,
+    0 -5px #b0754c,
+    0 5px #161b25;
 }
 .whack svg {
   width: 34%;
@@ -94,7 +95,7 @@
   color: gold;
 }
 .whack .curtain {
-  background: #20312c77;
+  background: #0a0e16a6;
   place-items: center;
   text-align: center;
 }
@@ -103,16 +104,14 @@
 }
 .whack .curtain div {
   padding: 6%;
-  border-radius: 20px;
-  border: 3px solid;
-  box-shadow: 0 4px;
-  background: #fffcf2;
+
   width: 72%;
   box-sizing: border-box;
 }
 .whack .curtain h2 {
   margin: 4% 0;
-  font-size: clamp(22px, 4vw, 36px);
+  font: 400 clamp(28px, 5vw, 44px) var(--display);
+  color: var(--gold);
   line-height: 1;
 }
 .whack p {
@@ -120,13 +119,29 @@
   margin: 5% 0;
 }
 .whack .curtain button {
-  border: 2px solid;
-  background: #ffcf42;
-  font-weight: 900;
-  padding: 10px 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px;
+  font-size: clamp(21px, 3vw, 29px);
+  padding: 8px 18px;
+}
+.whack .stats,
+.whack .controls {
+  font: 400 clamp(20px, 3vw, 27px)/1 var(--display);
+  color: var(--cream);
+}
+.whack .stats b {
+  font-weight: 400;
+}
+.whack .controls button {
+  min-height: 40px;
+}
+.whack .controls button:hover {
+  color: var(--gold);
+}
+.whack .controls span {
+  color: var(--gold);
 }
 .whack button:disabled {
   opacity: 0.5;
+}
+.whack .holes button:disabled {
+  opacity: 1;
 }
