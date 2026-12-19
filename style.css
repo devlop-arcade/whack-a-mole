@@ -1,0 +1,132 @@
+.whack {
+  width: min(100%, 65vh, 580px);
+  margin: 0 auto;
+  user-select: none;
+}
+.whack button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  touch-action: manipulation;
+}
+.whack .stats,
+.whack .controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(14px, 2vw, 18px);
+  padding: 14px 0;
+  font-weight: 800;
+}
+.whack b {
+  color: #6640d4;
+}
+.whack .meadow {
+  aspect-ratio: 1;
+  position: relative;
+  background: #96dc52
+    repeating-linear-gradient(90deg, transparent 0 12.5%, #ffffff14 12.5% 25%);
+  overflow: hidden;
+  border-radius: 24px;
+  border: 3px solid #282139;
+  box-shadow:
+    0 4px #282139,
+    inset 0 -12px #64bd44;
+}
+.whack .holes,
+.whack .curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+.whack .holes {
+  grid-template-columns: repeat(3, 1fr);
+  padding: 1%;
+}
+.whack .holes button {
+  position: relative;
+}
+.whack .holes button:before {
+  content: "";
+  position: absolute;
+  inset: 55% 6% 14%;
+  border-radius: 50%;
+  background: #402038;
+  box-shadow:
+    inset 0 6px #24132b,
+    0 -5px #69b343,
+    0 5px #c8eb62;
+}
+.whack svg {
+  width: 34%;
+  display: block;
+  margin: auto;
+}
+.whack .holes svg {
+  width: 100%;
+  position: absolute;
+  bottom: 17%;
+  left: 0;
+  display: none;
+}
+.whack .up svg {
+  display: block;
+  animation: pop 0.1s ease-out;
+}
+@keyframes pop {
+  from {
+    transform: translateY(15%) scale(0.8);
+  }
+}
+.whack .hit:after {
+  position: absolute;
+  inset: 25% 0;
+  color: white;
+  text-shadow: 2px 2px #292037;
+  font-size: 32px;
+  font-weight: 900;
+  content: "+1";
+}
+.whack .bonus:after {
+  content: "+6";
+  color: gold;
+}
+.whack .curtain {
+  background: #20312c77;
+  place-items: center;
+  text-align: center;
+}
+.whack .curtain[hidden] {
+  display: none;
+}
+.whack .curtain div {
+  padding: 6%;
+  border-radius: 20px;
+  border: 3px solid;
+  box-shadow: 0 4px;
+  background: #fffcf2;
+  width: 72%;
+  box-sizing: border-box;
+}
+.whack .curtain h2 {
+  margin: 4% 0;
+  font-size: clamp(22px, 4vw, 36px);
+  line-height: 1;
+}
+.whack p {
+  font: 700 clamp(12px, 2vw, 16px)/1.5 system-ui;
+  margin: 5% 0;
+}
+.whack .curtain button {
+  border: 2px solid;
+  background: #ffcf42;
+  font-weight: 900;
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px;
+}
+.whack button:disabled {
+  opacity: 0.5;
+}

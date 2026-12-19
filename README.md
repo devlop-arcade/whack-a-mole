@@ -1,0 +1,1 @@
+Run `npm ci && npm run dev` for standalone play. The hub imports game.js and owns authentication. mount(element) returns a cleanup function. Scores and sound preferences are browser-local. No network required after hub installation and caching.
